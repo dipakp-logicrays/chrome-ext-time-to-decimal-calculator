@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time to Decimal Calculator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <h1>Time to Decimal Calculator</h1>
+      <p class="header-subtitle">Convert hh:mm:ss to decimal format</p>
+    </header>
+
+    <!-- Input Card -->
+    <div class="card input-card">
+      <div class="input-group">
+        <div class="input-field">
+          <input type="number" id="hh" min="0" max="999" placeholder="0" aria-label="Hours">
+          <label>hh</label>
+        </div>
+        <span class="colon">:</span>
+        <div class="input-field">
+          <input type="number" id="mm" min="0" max="59" placeholder="0" aria-label="Minutes">
+          <label>mm</label>
+        </div>
+        <span class="colon">:</span>
+        <div class="input-field">
+          <input type="number" id="ss" min="0" max="59" placeholder="0" aria-label="Seconds">
+          <label>ss</label>
+        </div>
+      </div>
+      <div class="button-group">
+        <button id="calculateBtn" class="btn btn-primary">Calculate</button>
+        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results" class="results-section hidden">
+      <!-- Results Card -->
+      <div class="card results-card">
+        <h2 class="card-title">Results</h2>
+        <div class="result-items">
+          <div class="result-item result-hours">
+            <div class="result-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="result-content">
+              <span class="result-value" id="resultHours">0</span>
+              <span class="result-label">hours</span>
+            </div>
+          </div>
+          <div class="result-item result-minutes">
+            <div class="result-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 8 14"/>
+              </svg>
+            </div>
+            <div class="result-content">
+              <span class="result-value" id="resultMinutes">0</span>
+              <span class="result-label">minutes</span>
+            </div>
+          </div>
+          <div class="result-item result-seconds">
+            <div class="result-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div class="result-content">
+              <span class="result-value" id="resultSeconds">0</span>
+              <span class="result-label">seconds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="card summary-card">
+        <p class="summary-text">For the entered time</p>
+        <p class="summary-time" id="summaryTime">00:00:00</p>
+        <p class="summary-expanded" id="summaryExpanded">0 hours 0 minutes 0 seconds</p>
+      </div>
+
+      <!-- Steps Cards -->
+      <div class="card step-card" id="stepHoursCard">
+        <div class="step-header" data-target="stepHoursContent">
+          <h3>Steps to Calculate Hours</h3>
+          <span class="chevron">&#9660;</span>
+        </div>
+        <div class="step-content" id="stepHoursContent"></div>
+      </div>
+
+      <div class="card step-card" id="stepMinutesCard">
+        <div class="step-header" data-target="stepMinutesContent">
+          <h3>Steps to Calculate Minutes</h3>
+          <span class="chevron">&#9660;</span>
+        </div>
+        <div class="step-content" id="stepMinutesContent"></div>
+      </div>
+
+      <div class="card step-card" id="stepSecondsCard">
+        <div class="step-header" data-target="stepSecondsContent">
+          <h3>Steps to Calculate Seconds</h3>
+          <span class="chevron">&#9660;</span>
+        </div>
+        <div class="step-content" id="stepSecondsContent"></div>
+      </div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="card info-card">
+      <div class="step-header" data-target="infoContent">
+        <h3>How to Convert Time to Decimal</h3>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="step-content collapsed" id="infoContent">
+        <div class="info-text">
+          <p>To convert a time in <strong>hh:mm:ss</strong> format to decimal, break each component into your desired unit:</p>
+          <div class="formula-block">
+            <p><strong>Decimal Hours:</strong></p>
+            <code>hours + (minutes / 60) + (seconds / 3600)</code>
+          </div>
+          <div class="formula-block">
+            <p><strong>Decimal Minutes:</strong></p>
+            <code>(hours x 60) + minutes + (seconds / 60)</code>
+          </div>
+          <div class="formula-block">
+            <p><strong>Total Seconds:</strong></p>
+            <code>(hours x 3600) + (minutes x 60) + seconds</code>
+          </div>
+          <p class="info-note">Results are rounded to 2 decimal places at most.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Time to Decimal Calculator v1.0</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
