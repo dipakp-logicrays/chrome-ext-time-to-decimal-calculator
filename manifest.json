@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Time to Decimal Calculator",
-  "version": "1.0.0",
-  "description": "Convert time in hours, minutes, and seconds (hh:mm:ss) to decimal hours, decimal minutes, and total seconds. Rounds to 6 decimal places.",
+  "version": "1.1.0",
+  "description": "Convert time (hh:mm:ss) to decimal hours, minutes, and seconds — and back. Supports dark mode and smart paste.",
+  "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
